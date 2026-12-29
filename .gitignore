@@ -4,3 +4,4 @@ __pycache__/
 api-evidence/
 kind-evidence/
 benchmark-ci.json
+policy-diff-output.json

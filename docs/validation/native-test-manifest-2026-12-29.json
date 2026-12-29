@@ -1,0 +1,58 @@
+{
+  "commands": [
+    "go test ./analysis -run '^(TestAssessMetricStatus.*|TestAssessMetricFailureInconclusiveOrError|TestRunMeasurementsResetConsecutiveErrorCounter|TestGateContractReferenceCorpus)$' -count=1 -v",
+    "go test ./analysis -count=1 -timeout 90s -json"
+  ],
+  "complete_analysis_package": {
+    "characterization_subtests_passed": 20,
+    "exit_code": 0,
+    "failure_count": 0,
+    "harness_parent_passed": 1,
+    "note": "Status events retained as extracted from go test -json; verbose output event lines omitted. The targeted log retains full targeted test output.",
+    "package_elapsed_seconds": 6.364,
+    "package_passed": true,
+    "raw_jsonl_sha256": "3a1f68a6b07b361616e571194aa52292118d8552bc73f34c7c2448d2b28a5133",
+    "skip_count": 0,
+    "status_events_file": "argo-v1.8.3-full-package-status.jsonl",
+    "status_events_sha256": "8b44d622d6452e4c363a99c3183783f730abcd425f348b7492f0bc741248cf45",
+    "upstream_tests_passed": 66
+  },
+  "date_local": "2026-12-29",
+  "input_files_sha256": {
+    "conformance/argo_native_test.go.txt": "29502adc027c6c75310e45c5924b178c8bc2338a05f74df97cba3b7ec7661cfe",
+    "examples/argo-reference-report.json": "fcf518511e5477498a9123758c1fe5ad3b57a93f956304d3e30d277e89e13e9f",
+    "examples/argo-reference-suite.json": "d94e269e328c0e5c3b63da4c972c6877aa235ee9a05bb2fcce77162d1272284f",
+    "examples/policy-diff-extra-scenarios.json": "2e4a47c0240f3018d0c638ed42b8417743baf6ccbe24cbce79487db0d810aa44",
+    "examples/policy-diff-suite.json": "56d468379ecc63ee53944cdb8c951a84583b432c5cc1ec2c126409cec44a935a",
+    "examples/recovery-suite.json": "0b22e2b74558254485d97ebf6c62664c6411ca2a8e4ad66a3503ed5fa84b3c0f"
+  },
+  "scope": "Native source package tests only, including actual Argo metric status function and existing controller unit tests; synthetic classified phases. No Kubernetes cluster, provider credentials, actual provider-query integration, publication, or production actions.",
+  "source": {
+    "archive_sha256": "ff8587c49c8bf02bc0c9454986ec8edb814d69c7aa67fce2b5ed47478395f0b2",
+    "archive_url": "https://github.com/argoproj/argo-rollouts/archive/refs/tags/v1.8.3.tar.gz",
+    "blob_sha1": {
+      "analysis/analysis.go": "567998149c129c82b66163795735952bc8e087f4",
+      "analysis/analysis_test.go": "07bacd5dd887c22c84be453d9316a8b1e8c9fde0",
+      "pkg/apis/rollouts/v1alpha1/analysis_types.go": "20c50f881f96c53a06c992ad87dc4e09a6e43dd8",
+      "utils/defaults/defaults.go": "f1c38dcef1122a9d7e94fd0c0fa883547d7caed0"
+    },
+    "commit": "49fa1516cf71672b69e265267da4e1d16e1fe114",
+    "repository": "https://github.com/argoproj/argo-rollouts",
+    "tag": "v1.8.3"
+  },
+  "targeted": {
+    "characterization_cases_passed": 20,
+    "exit_code": 0,
+    "log_file": "argo-v1.8.3-targeted-native.log",
+    "log_sha256": "cb32da7699f44f8096de2a54c34af3074bb6f3cf35c06c299a4ed61330acf202",
+    "trajectory_slots_matched": 72,
+    "upstream_top_level_tests_passed": 10
+  },
+  "timezone": "America/New_York",
+  "toolchain": {
+    "archive": "go1.23.4.linux-amd64.tar.gz",
+    "downloaded_sha256": "6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971",
+    "official_sha256": "6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971",
+    "version": "go version go1.23.4 linux/amd64"
+  }
+}

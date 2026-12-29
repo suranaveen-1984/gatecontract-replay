@@ -1,28 +1,50 @@
 # GateContract Replay
 
-Private prototype for offline progressive-delivery decision-contract regression testing. Compare two policy versions against identical synthetic observations and detect changed per-metric outcomes, final verdicts and intermediate decision trajectories.
+**Private release candidate — v0.1.0**
+
+GateContract Replay is an offline policy regression tool for progressive delivery. It compares two decision contracts on identical synthetic or explicitly recorded, nonconfidential observations. It reports when a policy edit changes an outcome, an endpoint-level decision, a hold or escalation, or the timing of a decision even when the final verdict is unchanged.
+
+It does not query Datadog, connect to an existing cluster or authorize promotion or rollback. It is not an Argo Rollouts controller or a substitute for production validation.
 
 ## Quick start
 
-Python 3.10+; standard library only.
+Python 3.10+ (tested in CI on Python 3.12); no third-party Python packages or credentials.
 
 ```sh
+git clone https://github.com/suranaveen-1984/gatecontract-replay.git
+cd gatecontract-replay
 python gatelab.py examples/suite.json
-python gatelab.py examples/multi-metric-suite.json
-python telemetry_replay.py examples/telemetry-suite.json
-python regression_replay.py examples/regression-suite.json
-python recovery_replay.py examples/recovery-suite.json
-python compare_lifecycle.py
-python policy_diff.py
+python policy_diff.py > policy-diff-output.json
 python -m unittest discover -s tests -v
 python ci_check.py
-python benchmark.py --repeats 3 --scales 1 10
 ```
 
-The replay modules model missing telemetry, completed observation windows, per-route traffic floors, cumulative failure budgets, baseline-relative signals, bounded holds, recovery and independent health signals. They operate on supplied synthetic observations; they do not query telemetry or change deployments. The example reports are committed regression expectations. A passing test means expected outcomes matched, not that a release is safe.
+The first command that runs a replay returns six labeled scenarios: two changed final outcomes and zero mismatches. A deliberately failing candidate scenario is not a test failure if its expected label matches.
 
-## Integration checks
+The full comparison runs 24 synthetic scenarios against eight alternative policies. It detects 35 changed lifecycle states or decision trajectories, compared with 10 changes visible in final aggregate verdicts alone. The 25 additional changes are not necessarily bugs or improvements. Of the 192 comparisons, 21 are explicitly labeled (70 assertions).
 
-The native Argo Rollouts characterization and isolated Kubernetes API integration are pinned to Argo Rollouts v1.8.3. The optional kind smoke suite uses a disposable local cluster with synthetic workloads and checks native successful, failed and inconclusive analyses. GitHub Actions provides repeatable tests and artifacts; see the workflow for opt-in integration inputs.
+See the [walkthrough](docs/QUICKSTART.md) for an example in which both policies end inconclusive but escalate two slots apart.
 
-This is not an Argo Rollouts controller, production release engine, or comprehensive compatibility assessment. Private development only; licensing and public release are not yet decided. No production metrics, employer data or production deployments are used.
+## Architecture and scope
+
+[Architecture and data flow](docs/ARCHITECTURE.md) · [Validation and benchmark](docs/VALIDATION.md) · [Roadmap](docs/ROADMAP.md)
+
+| Component | Purpose |
+|---|---|
+| `gatelab.py` | Numeric contract comparison; single or multiple named metrics |
+| `telemetry_replay.py` | Paired baseline/canary evidence, completed windows, traffic floors and runtime health |
+| `regression_replay.py` | Baseline-relative regression decisions, cumulative budgets and failure streaks |
+| `recovery_replay.py` | Bounded hold, retry cap, escalation, fresh evaluation and owner confirmation |
+| `policy_diff.py` | Compare lifecycle states, decision trajectories and diagnostic context |
+| `argo_reference.py` | Limited characterization of Argo Rollouts v1.8.3 single-metric behavior |
+| `ci_check.py`, `benchmark.py` | Reproduce committed reports and measure synthetic comparison throughput |
+
+## Validation status
+
+The initial hosted validation passed 63 Python tests, eight deterministic reports, six isolated API/controller integration cases, and three actual disposable kind rollout cases. See [pinned evidence and scope](docs/VALIDATION.md). These are synthetic tests, not evidence of production reliability, real telemetry integration or independent adoption.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [third-party references](THIRD_PARTY_NOTICES.md). Fixtures must not contain proprietary data, identifiers, credentials or production logs. The repository is private during release preparation. External feedback is planned after publication approval.
+
+Licensed under [Apache License 2.0](LICENSE).

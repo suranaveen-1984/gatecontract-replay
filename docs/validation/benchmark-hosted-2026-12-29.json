@@ -1,0 +1,49 @@
+{
+  "scope": "fixed synthetic fixtures repeated; detailed in-memory comparison, excludes network and disk report serialization; no production or external benchmark",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "fixture_sha256": "7c4e3f7cc5f044abf4a5f6d9f28e2a1875001d850a1f1ac612e184c4d054a345",
+  "policy_suite_sha256": "b132c7c211f27dca1c71f5fb879ccc0e8b3d8a551de29bdbcb6a489ac1eba831",
+  "behavioral_comparison": {
+    "total_pairs": 192,
+    "aggregate_only_detected": 10,
+    "lifecycle_or_trajectory_detected": 35,
+    "additional_differences": 25,
+    "labeled_pairs": 21,
+    "assertions": 70,
+    "mismatches": 0
+  },
+  "performance": [
+    {
+      "scale": 1,
+      "comparisons_per_trial": 192,
+      "trials_seconds": [
+        0.115463,
+        0.116038,
+        0.115935
+      ],
+      "median_seconds": 0.115935,
+      "min_seconds": 0.115463,
+      "max_seconds": 0.116038,
+      "median_comparisons_per_second": 1656.1,
+      "trajectory_or_state_changes_per_trial": 35
+    },
+    {
+      "scale": 10,
+      "comparisons_per_trial": 1920,
+      "trials_seconds": [
+        0.797081,
+        0.698776,
+        0.688466
+      ],
+      "median_seconds": 0.698776,
+      "min_seconds": 0.688466,
+      "max_seconds": 0.797081,
+      "median_comparisons_per_second": 2747.66,
+      "trajectory_or_state_changes_per_trial": 350
+    }
+  ]
+}
