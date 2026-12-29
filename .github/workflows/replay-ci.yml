@@ -1,0 +1,78 @@
+name: GateContract Replay checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_api:
+        description: Run real API server and Argo analysis controller integration
+        type: boolean
+        default: false
+      run_kind:
+        description: Run optional disposable node-based Kubernetes smoke suite
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python ci_check.py
+      - run: python benchmark.py --repeats 3 --scales 1 10 > benchmark-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-ci
+          path: benchmark-ci.json
+  api-integration:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_api
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.4'
+          cache: false
+      - run: bash ci/run_api_integration.sh api-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-integration-evidence
+          path: api-evidence/
+          if-no-files-found: warn
+  kind-smoke:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_kind
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned kind and kubectl
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gcr-bin"
+          cd "$RUNNER_TEMP/gcr-bin"
+          curl -fsSL https://github.com/kubernetes-sigs/kind/releases/download/v0.23.0/kind-linux-amd64 -o kind
+          echo '1d86e3069ffbe3da9f1a918618aecbc778e00c75f838882d0dfa2d363bc4a68c  kind' | sha256sum -c -
+          curl -fsSL https://dl.k8s.io/release/v1.29.4/bin/linux/amd64/kubectl -o kubectl
+          curl -fsSL https://dl.k8s.io/release/v1.29.4/bin/linux/amd64/kubectl.sha256 -o kubectl.sha256
+          echo "$(cat kubectl.sha256)  kubectl" | sha256sum -c -
+          chmod +x kind kubectl
+          echo "$RUNNER_TEMP/gcr-bin" >> "$GITHUB_PATH"
+      - run: python conformance/kubernetes/kind_smoke.py --run-disposable-cluster --output kind-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kind-smoke-evidence
+          path: kind-evidence/
+          if-no-files-found: warn
