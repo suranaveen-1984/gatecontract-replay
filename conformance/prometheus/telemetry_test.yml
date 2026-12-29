@@ -1,0 +1,33 @@
+# Optional native promtool fixture; no production metrics or addresses.
+evaluation_interval: 1m
+tests:
+  - name: no-canary-series-is-not-zero
+    interval: 1m
+    input_series:
+      - series: 'gate_requests{revision="baseline"}'
+        values: '100 100 100'
+    promql_expr_test:
+      - expr: 'sum(gate_requests{revision="canary"})'
+        eval_time: 1m
+        exp_samples: []
+      - expr: 'sum(gate_requests{revision="canary"}) or vector(0)'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 0
+  - name: actual-zero-traffic-is-present
+    interval: 1m
+    input_series:
+      - series: 'gate_requests{revision="canary"}'
+        values: '0 0 0'
+    promql_expr_test:
+      - expr: 'sum(gate_requests{revision="canary"})'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 0
+      - expr: 'count(gate_requests{revision="canary"})'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 1

@@ -1,0 +1,1391 @@
+{
+  "input_sha256": "4f240e1e4357ebe7d1f10fab732c3c9ec2b9c002a0e8d015941151764a73761e",
+  "scenarios": [
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 1,
+            "index": 1,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 3,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "awaiting_consecutive_windows",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 2,
+            "index": 3,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "pass"
+      },
+      "matches_expected": true,
+      "name": "healthy"
+    },
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 1,
+            "index": 1,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "canary_only_telemetry_gap",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "canary_only_telemetry_gap",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": true,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      },
+      "matches_expected": true,
+      "name": "canary gap"
+    },
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 1,
+            "index": 1,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "shared_telemetry_gap",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "shared_telemetry_gap",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": true,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      },
+      "matches_expected": true,
+      "name": "shared gap"
+    },
+    {
+      "baseline": {
+        "outcome": "fail",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "fail",
+            "reason": "confirmed_route_threshold_violation",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "fail",
+                "reason": "confirmed_threshold_violation",
+                "violations": [
+                  "error_5xx_pct",
+                  "success_pct"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "fail",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "fail",
+            "reason": "confirmed_route_threshold_violation",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "fail",
+                "reason": "confirmed_threshold_violation",
+                "violations": [
+                  "error_5xx_pct",
+                  "success_pct"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "fail",
+        "candidate": "fail"
+      },
+      "matches_expected": true,
+      "name": "one route degraded"
+    },
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 1,
+            "index": 1,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 3,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "canary_only_telemetry_gap",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 4,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "awaiting_consecutive_windows",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "canary_only_telemetry_gap",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 4,
+            "outcome": "inconclusive",
+            "reason": "awaiting_consecutive_windows",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": true,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      },
+      "matches_expected": true,
+      "name": "gap resets streak"
+    },
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 1,
+            "index": 1,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 3,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "awaiting_consecutive_windows",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 2,
+            "index": 3,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "pass"
+      },
+      "matches_expected": true,
+      "name": "retry recovery"
+    },
+    {
+      "baseline": {
+        "outcome": "fail",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "fail",
+            "reason": "independent_health_failure",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "fail",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "fail",
+            "reason": "independent_health_failure",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "fail",
+        "candidate": "fail"
+      },
+      "matches_expected": true,
+      "name": "health failure during warmup"
+    },
+    {
+      "baseline": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "insufficient_traffic",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "insufficient_traffic",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "insufficient_traffic",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "insufficient_traffic",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "insufficient_traffic",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "inconclusive",
+                "reason": "insufficient_traffic",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "inconclusive",
+        "candidate": "inconclusive"
+      },
+      "matches_expected": true,
+      "name": "quiet route"
+    },
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 1,
+            "index": 1,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": true,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      },
+      "matches_expected": true,
+      "name": "partial window"
+    },
+    {
+      "baseline": {
+        "outcome": "fail",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "fail",
+            "reason": "confirmed_route_threshold_violation",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "fail",
+                "reason": "confirmed_threshold_violation",
+                "violations": [
+                  "error_5xx_pct",
+                  "success_pct"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "fail",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "fail",
+            "reason": "confirmed_route_threshold_violation",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "fail",
+                "reason": "confirmed_threshold_violation",
+                "violations": [
+                  "error_5xx_pct",
+                  "success_pct"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "fail",
+        "candidate": "fail"
+      },
+      "matches_expected": true,
+      "name": "positive failure during baseline gap"
+    },
+    {
+      "baseline": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "inconclusive",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "warmup_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 0,
+            "index": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient_health_or_telemetry_evidence",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "inconclusive",
+        "candidate": "inconclusive"
+      },
+      "matches_expected": true,
+      "name": "health unavailable"
+    },
+    {
+      "baseline": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 3,
+            "outcome": "not_evaluated",
+            "reason": "earlier_terminal_result",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "candidate": {
+        "outcome": "pass",
+        "windows": [
+          {
+            "healthy_streak": 0,
+            "index": 1,
+            "outcome": "inconclusive",
+            "reason": "partial_window",
+            "route_metrics_used": false,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 1,
+            "index": 2,
+            "outcome": "inconclusive",
+            "reason": "awaiting_consecutive_windows",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          },
+          {
+            "healthy_streak": 2,
+            "index": 3,
+            "outcome": "pass",
+            "reason": "required_consecutive_windows_met",
+            "route_metrics_used": true,
+            "route_observations": {
+              "home": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              },
+              "search": {
+                "outcome": "pass",
+                "reason": "complete_healthy_window",
+                "violations": []
+              }
+            }
+          }
+        ]
+      },
+      "changed": false,
+      "expected": {
+        "baseline": "pass",
+        "candidate": "pass"
+      },
+      "matches_expected": true,
+      "name": "partial then sustained health"
+    }
+  ],
+  "schema": "telemetry-replay-1",
+  "summary": {
+    "changed": 4,
+    "mismatches": 0,
+    "total": 12
+  }
+}

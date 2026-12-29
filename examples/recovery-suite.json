@@ -1,0 +1,7216 @@
+{
+  "schema": "recovery-1",
+  "policy": {
+    "regression": {
+      "routes": [
+        "home",
+        "search"
+      ],
+      "warmup_windows": 1,
+      "healthy_windows": 2,
+      "minimum_requests": 50,
+      "minimum_baseline_requests": 50,
+      "max_5xx_pct": 1,
+      "min_success_pct": 99,
+      "max_p95_ms": 200,
+      "max_p99_ms": 500,
+      "max_degradation": {
+        "success_pct": 0.5,
+        "error_5xx_pct": 0.5,
+        "p95_ms": 30,
+        "p99_ms": 50
+      },
+      "failure_budget": 1,
+      "consecutive_failures": 2,
+      "health_failure_during_warmup": true
+    },
+    "hold_slots": 5,
+    "max_automatic_rechecks": 4,
+    "max_manual_reanalyses": 1,
+    "cadence_seconds": 60
+  },
+  "scenarios": [
+    {
+      "name": "startup grace then clean",
+      "expected_state": "pass",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "startup_pending",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "cold start confirmed degraded",
+      "expected_state": "runtime_blocked",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "degraded",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "brief telemetry gap auto-resumes",
+      "expected_state": "pass",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "hold expires before late healthy data",
+      "expected_state": "escalated",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 7,
+          "sample_index": 7,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 8,
+          "sample_index": 8,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "owner intervention locks late green samples",
+      "expected_state": "escalated",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "explicit reanalysis and confirmation",
+      "expected_state": "pass",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 7,
+          "sample_index": 7,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "confirm",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "manual reanalysis alone cannot promote",
+      "expected_state": "awaiting_confirmation",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "early confirmation rejected",
+      "expected_state": "awaiting_confirmation",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "confirm",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "stale sample cannot be scored",
+      "expected_state": "holding",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "green metrics cannot mask runtime failure",
+      "expected_state": "runtime_blocked",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "degraded",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "readiness grace expired",
+      "expected_state": "runtime_blocked",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "startup_pending",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "unknown fresh runtime health blocks promotion",
+      "expected_state": "holding",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": false,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "undocumented override rejected",
+      "expected_state": "escalated",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "override_request",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "same author reviewer rejected after degradation",
+      "expected_state": "escalated",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "degraded",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "override_request",
+            "author": "owner",
+            "reviewer": "OWNER",
+            "ticket": "INC-1",
+            "reason": "telemetry"
+          }
+        }
+      ]
+    },
+    {
+      "name": "documented independent override only records review",
+      "expected_state": "escalated",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "degraded",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "override_request",
+            "author": "owner",
+            "reviewer": "reviewer",
+            "ticket": "INC-1",
+            "reason": "telemetry"
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "flapping exceeds cumulative budget",
+      "expected_state": "holding",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "persistent regression still fails",
+      "expected_state": "fail",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "owner rollback logged separately",
+      "expected_state": "rolled_back",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "rollback",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "owner abort logged separately",
+      "expected_state": "aborted",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "abort",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "manual retry cap prevents blind reruns",
+      "expected_state": "escalated",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 7,
+          "sample_index": 7,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "manual retry retains failure counts",
+      "expected_state": "holding",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "stale confirmation rejected",
+      "expected_state": "holding",
+      "windows": [
+        {
+          "index": 1,
+          "sample_index": 1,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 2,
+          "sample_index": 2,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 3,
+          "sample_index": 3,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "intervene",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 4,
+          "sample_index": 4,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "reanalyze",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 5,
+          "sample_index": 5,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 6,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "none",
+            "author": "",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        },
+        {
+          "index": 7,
+          "sample_index": 6,
+          "complete": true,
+          "health": "healthy",
+          "health_fresh": true,
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          },
+          "action": {
+            "kind": "confirm",
+            "author": "owner",
+            "reviewer": "",
+            "ticket": "",
+            "reason": ""
+          }
+        }
+      ]
+    }
+  ]
+}

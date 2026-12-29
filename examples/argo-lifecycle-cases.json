@@ -1,0 +1,72 @@
+[
+  {
+    "name": "startup grace then clean",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Successful",
+    "expected_recovery": "pass",
+    "explanation": "Agreement for delayed initial observation and two healthy windows."
+  },
+  {
+    "name": "persistent regression still fails",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Failed",
+    "expected_recovery": "fail",
+    "explanation": "Agreement for adjacent failed windows crossing the same cumulative threshold."
+  },
+  {
+    "name": "flapping exceeds cumulative budget",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Failed",
+    "expected_recovery": "holding",
+    "explanation": "Reference fails immediately above failureLimit; custom policy requires persistence and instead holds when budget exhausted."
+  },
+  {
+    "name": "brief telemetry gap auto-resumes",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Inconclusive",
+    "expected_recovery": "pass",
+    "explanation": "Default reference inconclusiveLimit ends measurement run; candidate permits bounded recovery."
+  },
+  {
+    "name": "brief telemetry gap auto-resumes",
+    "gap_phase": "Error",
+    "expected_reference": "Successful",
+    "expected_recovery": "pass",
+    "explanation": "When gap is instead classified as provider Error, reference allows rechecks and reaches success; not a claim about actual Datadog mapping."
+  },
+  {
+    "name": "hold expires before late healthy data",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Inconclusive",
+    "expected_recovery": "escalated",
+    "explanation": "Reference metric becomes terminal; custom state records owner escalation and refuses automatic late continuation."
+  },
+  {
+    "name": "owner intervention locks late green samples",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Inconclusive",
+    "expected_recovery": "escalated",
+    "explanation": "Reference metric has no modeled owner-action lifecycle; candidate stays locked."
+  },
+  {
+    "name": "green metrics cannot mask runtime failure",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Successful",
+    "expected_recovery": "runtime_blocked",
+    "explanation": "Metric-only reference sees clean measurements; custom contract requires separately supplied runtime health. Argo can configure additional checks."
+  },
+  {
+    "name": "explicit reanalysis and confirmation",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Inconclusive",
+    "expected_recovery": "pass",
+    "explanation": "Custom policy requires new clean evidence and owner confirmation; reference metric is already terminal."
+  },
+  {
+    "name": "readiness grace expired",
+    "gap_phase": "Inconclusive",
+    "expected_reference": "Successful",
+    "expected_recovery": "runtime_blocked",
+    "explanation": "Metric-only reference does not include readiness; additional Argo metrics/jobs could model readiness."
+  }
+]

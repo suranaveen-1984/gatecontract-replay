@@ -1,0 +1,356 @@
+{
+  "ref": "v1.8.3",
+  "cases": [
+    {
+      "name": "no measurements",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [],
+      "expected": "Pending",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L537-L548"
+    },
+    {
+      "name": "failure at limit",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Failed",
+        "Failed"
+      ],
+      "expected": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L572-L595"
+    },
+    {
+      "name": "failure above limit",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Failed",
+        "Failed",
+        "Failed"
+      ],
+      "expected": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L572-L595"
+    },
+    {
+      "name": "nonconsecutive failures accumulate",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Failed",
+        "Successful",
+        "Failed",
+        "Successful",
+        "Failed"
+      ],
+      "expected": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405"
+    },
+    {
+      "name": "consecutive success reached",
+      "policy": {
+        "failure_limit": -1,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 3,
+        "count": null
+      },
+      "measurements": [
+        "Failed",
+        "Successful",
+        "Successful",
+        "Successful"
+      ],
+      "expected": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L597-L661"
+    },
+    {
+      "name": "consecutive success resets",
+      "policy": {
+        "failure_limit": -1,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 3,
+        "count": null
+      },
+      "measurements": [
+        "Successful",
+        "Successful",
+        "Failed",
+        "Successful",
+        "Successful"
+      ],
+      "expected": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405"
+    },
+    {
+      "name": "success-only count exhaustion",
+      "policy": {
+        "failure_limit": -1,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 3,
+        "count": 3
+      },
+      "measurements": [
+        "Successful",
+        "Failed",
+        "Successful"
+      ],
+      "expected": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L635-L648"
+    },
+    {
+      "name": "both limits count exhaustion",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 3,
+        "count": 3
+      },
+      "measurements": [
+        "Successful",
+        "Failed",
+        "Successful"
+      ],
+      "expected": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L722-L731"
+    },
+    {
+      "name": "both limits clean success",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null
+      },
+      "measurements": [
+        "Failed",
+        "Successful",
+        "Successful"
+      ],
+      "expected": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L742-L749"
+    },
+    {
+      "name": "both limits failure first",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null
+      },
+      "measurements": [
+        "Failed",
+        "Successful",
+        "Failed",
+        "Successful",
+        "Failed",
+        "Successful",
+        "Successful"
+      ],
+      "expected": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L693-L715"
+    },
+    {
+      "name": "default inconclusive terminal",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Inconclusive"
+      ],
+      "expected": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L799-L822"
+    },
+    {
+      "name": "inconclusive at tolerance",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 2,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Inconclusive",
+        "Inconclusive"
+      ],
+      "expected": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L799-L822"
+    },
+    {
+      "name": "inconclusive cumulative",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 2,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Inconclusive",
+        "Successful",
+        "Inconclusive",
+        "Successful",
+        "Inconclusive"
+      ],
+      "expected": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L799-L822"
+    },
+    {
+      "name": "four errors tolerated",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Error",
+        "Error",
+        "Error",
+        "Error"
+      ],
+      "expected": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L824-L843"
+    },
+    {
+      "name": "five errors terminal",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Error",
+        "Error",
+        "Error",
+        "Error",
+        "Error"
+      ],
+      "expected": "Error",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L824-L843"
+    },
+    {
+      "name": "nonerror resets error streak",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Error",
+        "Error",
+        "Error",
+        "Error",
+        "Successful",
+        "Error",
+        "Error",
+        "Error",
+        "Error"
+      ],
+      "expected": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405"
+    },
+    {
+      "name": "errors do not consume finite count",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": 2
+      },
+      "measurements": [
+        "Error",
+        "Error",
+        "Successful"
+      ],
+      "expected": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405"
+    },
+    {
+      "name": "finite count within failure budget",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": 3
+      },
+      "measurements": [
+        "Failed",
+        "Successful",
+        "Successful"
+      ],
+      "expected": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L845-L865"
+    },
+    {
+      "name": "finite count permits tolerated inconclusive",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 1,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": 2
+      },
+      "measurements": [
+        "Inconclusive",
+        "Successful"
+      ],
+      "expected": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L612-L649"
+    },
+    {
+      "name": "terminal phase locked",
+      "policy": {
+        "failure_limit": 2,
+        "inconclusive_limit": 0,
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 0,
+        "count": null
+      },
+      "measurements": [
+        "Inconclusive",
+        "Successful",
+        "Successful"
+      ],
+      "expected": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L579-L582"
+    }
+  ]
+}

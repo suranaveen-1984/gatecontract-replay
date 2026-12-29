@@ -1,0 +1,266 @@
+{
+  "schema": "policy-diff-1",
+  "variants": [
+    {
+      "name": "shorter_hold",
+      "patch": {
+        "hold_slots": 3
+      }
+    },
+    {
+      "name": "one_auto_recheck",
+      "patch": {
+        "max_automatic_rechecks": 1
+      }
+    },
+    {
+      "name": "larger_failure_budget",
+      "patch": {
+        "regression": {
+          "failure_budget": 2
+        }
+      }
+    },
+    {
+      "name": "three_healthy_windows",
+      "patch": {
+        "regression": {
+          "healthy_windows": 3
+        }
+      }
+    },
+    {
+      "name": "disable_manual_reanalysis",
+      "patch": {
+        "max_manual_reanalyses": 0
+      }
+    },
+    {
+      "name": "ignore_degraded_during_warmup",
+      "patch": {
+        "regression": {
+          "health_failure_during_warmup": false
+        }
+      }
+    },
+    {
+      "name": "zero_failure_tolerance",
+      "patch": {
+        "regression": {
+          "failure_budget": 0
+        }
+      }
+    },
+    {
+      "name": "stricter_route_latency",
+      "patch": {
+        "regression": {
+          "max_degradation": {
+            "success_pct": 0.5,
+            "error_5xx_pct": 0.5,
+            "p95_ms": 10,
+            "p99_ms": 50
+          }
+        }
+      }
+    }
+  ],
+  "expectations": [
+    {
+      "variant": "shorter_hold",
+      "scenario": "hold expires before late healthy data",
+      "expected": {
+        "baseline_state": "escalated",
+        "candidate_state": "escalated",
+        "candidate_first_escalation_slot": 5,
+        "masked_decision_change": true,
+        "first_decision_change_slot": 5
+      }
+    },
+    {
+      "variant": "shorter_hold",
+      "scenario": "brief telemetry gap auto-resumes",
+      "expected": {
+        "candidate_state": "pass",
+        "candidate_first_pass_slot": 4,
+        "first_decision_change_slot": null
+      }
+    },
+    {
+      "variant": "shorter_hold",
+      "scenario": "explicit reanalysis and confirmation",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "escalated",
+        "candidate_first_escalation_slot": 3,
+        "first_decision_change_slot": 7
+      }
+    },
+    {
+      "variant": "one_auto_recheck",
+      "scenario": "brief telemetry gap auto-resumes",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "escalated",
+        "first_decision_change_slot": 4,
+        "candidate_first_escalation_slot": 4
+      }
+    },
+    {
+      "variant": "one_auto_recheck",
+      "scenario": "hold expires before late healthy data",
+      "expected": {
+        "candidate_state": "escalated",
+        "candidate_first_escalation_slot": 4,
+        "masked_decision_change": true
+      }
+    },
+    {
+      "variant": "larger_failure_budget",
+      "scenario": "persistent regression still fails",
+      "expected": {
+        "baseline_state": "fail",
+        "candidate_state": "holding",
+        "first_decision_change_slot": 3
+      }
+    },
+    {
+      "variant": "larger_failure_budget",
+      "scenario": "flapping exceeds cumulative budget",
+      "expected": {
+        "baseline_state": "holding",
+        "candidate_state": "pass",
+        "candidate_first_pass_slot": 6
+      }
+    },
+    {
+      "variant": "larger_failure_budget",
+      "scenario": "manual retry retains failure counts",
+      "expected": {
+        "candidate_state": "holding"
+      }
+    },
+    {
+      "variant": "three_healthy_windows",
+      "scenario": "startup grace then clean",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "observing",
+        "first_decision_change_slot": 3
+      }
+    },
+    {
+      "variant": "three_healthy_windows",
+      "scenario": "brief telemetry gap auto-resumes",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "holding",
+        "first_decision_change_slot": 4
+      }
+    },
+    {
+      "variant": "three_healthy_windows",
+      "scenario": "explicit reanalysis and confirmation",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "awaiting_confirmation",
+        "first_decision_change_slot": 6
+      }
+    },
+    {
+      "variant": "disable_manual_reanalysis",
+      "scenario": "explicit reanalysis and confirmation",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "escalated",
+        "first_decision_change_slot": 4
+      }
+    },
+    {
+      "variant": "disable_manual_reanalysis",
+      "scenario": "manual reanalysis alone cannot promote",
+      "expected": {
+        "baseline_state": "awaiting_confirmation",
+        "candidate_state": "escalated",
+        "masked_state_change": true
+      }
+    },
+    {
+      "variant": "ignore_degraded_during_warmup",
+      "scenario": "cold start confirmed degraded",
+      "expected": {
+        "baseline_state": "runtime_blocked",
+        "candidate_state": "pass",
+        "first_decision_change_slot": 1,
+        "candidate_first_pass_slot": 3
+      }
+    },
+    {
+      "variant": "ignore_degraded_during_warmup",
+      "scenario": "green metrics cannot mask runtime failure",
+      "expected": {
+        "candidate_state": "runtime_blocked",
+        "first_decision_change_slot": null
+      }
+    },
+    {
+      "variant": "zero_failure_tolerance",
+      "scenario": "persistent regression still fails",
+      "expected": {
+        "baseline_state": "fail",
+        "candidate_state": "fail",
+        "masked_decision_change": true,
+        "first_decision_change_slot": 2
+      }
+    },
+    {
+      "variant": "zero_failure_tolerance",
+      "scenario": "flapping exceeds cumulative budget",
+      "expected": {
+        "baseline_state": "holding",
+        "candidate_state": "holding",
+        "masked_decision_change": true,
+        "first_decision_change_slot": 2
+      }
+    },
+    {
+      "variant": "zero_failure_tolerance",
+      "scenario": "brief telemetry gap auto-resumes",
+      "expected": {
+        "candidate_state": "pass",
+        "first_decision_change_slot": null
+      }
+    },
+    {
+      "variant": "three_healthy_windows",
+      "scenario": "same pass later with longer healthy streak",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "pass",
+        "candidate_first_pass_slot": 4,
+        "first_decision_change_slot": 3,
+        "masked_decision_change": true
+      }
+    },
+    {
+      "variant": "stricter_route_latency",
+      "scenario": "endpoint regression without final outcome change",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "pass",
+        "candidate_first_pass_slot": 4,
+        "first_decision_change_slot": 2,
+        "masked_decision_change": true
+      }
+    },
+    {
+      "variant": "stricter_route_latency",
+      "scenario": "same pass later with longer healthy streak",
+      "expected": {
+        "baseline_state": "pass",
+        "candidate_state": "pass",
+        "first_decision_change_slot": null
+      }
+    }
+  ]
+}

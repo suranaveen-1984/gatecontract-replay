@@ -1,0 +1,258 @@
+{
+  "cases": [
+    {
+      "expected_recovery": "pass",
+      "expected_reference": "Successful",
+      "explanation": "Agreement for delayed initial observation and two healthy windows.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "startup grace then clean",
+      "projected_measurements": [
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "pass",
+      "recovery_terminal_slot": 3,
+      "reference_phase": "Successful",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 3
+    },
+    {
+      "expected_recovery": "fail",
+      "expected_reference": "Failed",
+      "explanation": "Agreement for adjacent failed windows crossing the same cumulative threshold.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "persistent regression still fails",
+      "projected_measurements": [
+        "Failed",
+        "Failed"
+      ],
+      "recovery_state": "fail",
+      "recovery_terminal_slot": 3,
+      "reference_phase": "Failed",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 3
+    },
+    {
+      "expected_recovery": "holding",
+      "expected_reference": "Failed",
+      "explanation": "Reference fails immediately above failureLimit; custom policy requires persistence and instead holds when budget exhausted.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "flapping exceeds cumulative budget",
+      "projected_measurements": [
+        "Failed",
+        "Successful",
+        "Failed",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "holding",
+      "recovery_terminal_slot": null,
+      "reference_phase": "Failed",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 4
+    },
+    {
+      "expected_recovery": "pass",
+      "expected_reference": "Inconclusive",
+      "explanation": "Default reference inconclusiveLimit ends measurement run; candidate permits bounded recovery.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "brief telemetry gap auto-resumes",
+      "projected_measurements": [
+        "Inconclusive",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "pass",
+      "recovery_terminal_slot": 4,
+      "reference_phase": "Inconclusive",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 2
+    },
+    {
+      "expected_recovery": "pass",
+      "expected_reference": "Successful",
+      "explanation": "When gap is instead classified as provider Error, reference allows rechecks and reaches success; not a claim about actual Datadog mapping.",
+      "gap_phase": "Error",
+      "match": true,
+      "name": "brief telemetry gap auto-resumes",
+      "projected_measurements": [
+        "Error",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "pass",
+      "recovery_terminal_slot": 4,
+      "reference_phase": "Successful",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 4
+    },
+    {
+      "expected_recovery": "escalated",
+      "expected_reference": "Inconclusive",
+      "explanation": "Reference metric becomes terminal; custom state records owner escalation and refuses automatic late continuation.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "hold expires before late healthy data",
+      "projected_measurements": [
+        "Inconclusive",
+        "Inconclusive",
+        "Inconclusive",
+        "Inconclusive",
+        "Inconclusive",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "escalated",
+      "recovery_terminal_slot": null,
+      "reference_phase": "Inconclusive",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 2
+    },
+    {
+      "expected_recovery": "escalated",
+      "expected_reference": "Inconclusive",
+      "explanation": "Reference metric has no modeled owner-action lifecycle; candidate stays locked.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "owner intervention locks late green samples",
+      "projected_measurements": [
+        "Inconclusive",
+        "Successful",
+        "Successful",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "escalated",
+      "recovery_terminal_slot": null,
+      "reference_phase": "Inconclusive",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 2
+    },
+    {
+      "expected_recovery": "runtime_blocked",
+      "expected_reference": "Successful",
+      "explanation": "Metric-only reference sees clean measurements; custom contract requires separately supplied runtime health. Argo can configure additional checks.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "green metrics cannot mask runtime failure",
+      "projected_measurements": [
+        "Successful",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "runtime_blocked",
+      "recovery_terminal_slot": null,
+      "reference_phase": "Successful",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 3
+    },
+    {
+      "expected_recovery": "pass",
+      "expected_reference": "Inconclusive",
+      "explanation": "Custom policy requires new clean evidence and owner confirmation; reference metric is already terminal.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "explicit reanalysis and confirmation",
+      "projected_measurements": [
+        "Inconclusive",
+        "Successful",
+        "Successful",
+        "Successful",
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "pass",
+      "recovery_terminal_slot": 7,
+      "reference_phase": "Inconclusive",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 2
+    },
+    {
+      "expected_recovery": "runtime_blocked",
+      "expected_reference": "Successful",
+      "explanation": "Metric-only reference does not include readiness; additional Argo metrics/jobs could model readiness.",
+      "gap_phase": "Inconclusive",
+      "match": true,
+      "name": "readiness grace expired",
+      "projected_measurements": [
+        "Successful",
+        "Successful"
+      ],
+      "recovery_state": "runtime_blocked",
+      "recovery_terminal_slot": null,
+      "reference_phase": "Successful",
+      "reference_policy": {
+        "consecutive_error_limit": 4,
+        "consecutive_success_limit": 2,
+        "count": null,
+        "failure_limit": 1,
+        "inconclusive_limit": 0
+      },
+      "reference_terminal_slot": 3
+    }
+  ],
+  "projection": "search route only; post-warmup raw metric pairs; health/intervention/freshness not projected; gaps explicitly classified per case",
+  "reference": "v1.8.3 source-derived metric subset; not an upstream execution",
+  "summary": {
+    "mismatches": 0,
+    "total": 10
+  }
+}

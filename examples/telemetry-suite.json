@@ -1,0 +1,1540 @@
+{
+  "schema": "telemetry-replay-1",
+  "baseline_policy": {
+    "routes": [
+      "home",
+      "search"
+    ],
+    "warmup_windows": 0,
+    "healthy_windows": 1,
+    "minimum_requests": 50,
+    "minimum_baseline_requests": 50,
+    "max_5xx_pct": 1,
+    "min_success_pct": 99,
+    "max_p95_ms": 200,
+    "max_p99_ms": 500
+  },
+  "candidate_policy": {
+    "routes": [
+      "home",
+      "search"
+    ],
+    "warmup_windows": 1,
+    "healthy_windows": 2,
+    "minimum_requests": 50,
+    "minimum_baseline_requests": 50,
+    "max_5xx_pct": 1,
+    "min_success_pct": 99,
+    "max_p95_ms": 200,
+    "max_p99_ms": 500
+  },
+  "scenarios": [
+    {
+      "name": "healthy",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "pass"
+      }
+    },
+    {
+      "name": "canary gap",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "timeout",
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      }
+    },
+    {
+      "name": "shared gap",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0
+              },
+              "canary": {
+                "attempts": [
+                  "timeout",
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      }
+    },
+    {
+      "name": "one route degraded",
+      "windows": [
+        {
+          "index": 1,
+          "complete": false,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "fail",
+        "candidate": "fail"
+      }
+    },
+    {
+      "name": "gap resets streak",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "timeout",
+                  "missing"
+                ],
+                "requests": 0,
+                "metrics": {}
+              }
+            }
+          }
+        },
+        {
+          "index": 4,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      }
+    },
+    {
+      "name": "retry recovery",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "timeout",
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "pass"
+      }
+    },
+    {
+      "name": "health failure during warmup",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "unhealthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "fail",
+        "candidate": "fail"
+      }
+    },
+    {
+      "name": "quiet route",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 2,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 2,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 2,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "inconclusive",
+        "candidate": "inconclusive"
+      }
+    },
+    {
+      "name": "partial window",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": false,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "inconclusive"
+      }
+    },
+    {
+      "name": "positive failure during baseline gap",
+      "windows": [
+        {
+          "index": 1,
+          "complete": false,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "missing"
+                ],
+                "requests": 0
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 96,
+                  "error_5xx_pct": 4,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "fail",
+        "candidate": "fail"
+      }
+    },
+    {
+      "name": "health unavailable",
+      "windows": [
+        {
+          "index": 1,
+          "complete": true,
+          "health": "unknown",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "unknown",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "complete": true,
+          "health": "unknown",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "inconclusive",
+        "candidate": "inconclusive"
+      }
+    },
+    {
+      "name": "partial then sustained health",
+      "windows": [
+        {
+          "index": 1,
+          "complete": false,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 2,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        },
+        {
+          "index": 3,
+          "complete": true,
+          "health": "healthy",
+          "routes": {
+            "home": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            },
+            "search": {
+              "baseline": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100
+              },
+              "canary": {
+                "attempts": [
+                  "ok"
+                ],
+                "requests": 100,
+                "metrics": {
+                  "success_pct": 99.8,
+                  "error_5xx_pct": 0.2,
+                  "p95_ms": 120,
+                  "p99_ms": 250
+                }
+              }
+            }
+          }
+        }
+      ],
+      "expected": {
+        "baseline": "pass",
+        "candidate": "pass"
+      }
+    }
+  ]
+}

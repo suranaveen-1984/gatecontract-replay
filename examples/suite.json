@@ -1,0 +1,12 @@
+{
+  "baseline": {"direction":"at_most","threshold":200,"minimum_samples":3,"maximum_failures":1},
+  "candidate": {"direction":"at_most","threshold":180,"minimum_samples":3,"maximum_failures":0},
+  "scenarios": [
+    {"name":"healthy", "samples":[100,120,140], "expected":"pass"},
+    {"name":"boundary", "samples":[180,175,170], "expected":"pass"},
+    {"name":"regression", "samples":[100,185,120], "expected":"fail"},
+    {"name":"insufficient", "samples":[100,120], "expected":"inconclusive"},
+    {"name":"missing", "samples":[100,120,130,null], "expected":"inconclusive"},
+    {"name":"observed failure plus missing", "samples":[190,null], "expected":"fail"}
+  ]
+}

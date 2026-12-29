@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "baseline": {
+    "latency_ms": {"direction":"at_most","threshold":200,"minimum_samples":3,"maximum_failures":1},
+    "success_pct": {"direction":"at_least","threshold":95,"minimum_samples":3,"maximum_failures":0}
+  },
+  "candidate": {
+    "latency_ms": {"direction":"at_most","threshold":180,"minimum_samples":3,"maximum_failures":0},
+    "success_pct": {"direction":"at_least","threshold":99,"minimum_samples":3,"maximum_failures":0}
+  },
+  "scenarios": [
+    {"name":"healthy", "samples":{"latency_ms":[100,120,140],"success_pct":[99,100,100]}, "expected":{"baseline":{"outcome":"pass","metrics":{"latency_ms":"pass","success_pct":"pass"}},"candidate":{"outcome":"pass","metrics":{"latency_ms":"pass","success_pct":"pass"}}}},
+    {"name":"exact boundaries", "samples":{"latency_ms":[180,175,160],"success_pct":[99,99,99]}, "expected":{"baseline":{"outcome":"pass","metrics":{"latency_ms":"pass","success_pct":"pass"}},"candidate":{"outcome":"pass","metrics":{"latency_ms":"pass","success_pct":"pass"}}}},
+    {"name":"latency regression", "samples":{"latency_ms":[100,185,120],"success_pct":[99,100,100]}, "expected":{"baseline":{"outcome":"pass","metrics":{"latency_ms":"pass","success_pct":"pass"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"pass"}}}},
+    {"name":"success rate regression", "samples":{"latency_ms":[100,120,120],"success_pct":[98,100,100]}, "expected":{"baseline":{"outcome":"pass","metrics":{"latency_ms":"pass","success_pct":"pass"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"pass","success_pct":"fail"}}}},
+    {"name":"missing metric", "samples":{"latency_ms":[100,120,120]}, "expected":{"baseline":{"outcome":"inconclusive","metrics":{"latency_ms":"pass","success_pct":"inconclusive"}},"candidate":{"outcome":"inconclusive","metrics":{"latency_ms":"pass","success_pct":"inconclusive"}}}},
+    {"name":"explicit missing sample", "samples":{"latency_ms":[100,null,120,130],"success_pct":[99,100,100]}, "expected":{"baseline":{"outcome":"inconclusive","metrics":{"latency_ms":"inconclusive","success_pct":"pass"}},"candidate":{"outcome":"inconclusive","metrics":{"latency_ms":"inconclusive","success_pct":"pass"}}}},
+    {"name":"both missing", "samples":{}, "expected":{"baseline":{"outcome":"inconclusive","metrics":{"latency_ms":"inconclusive","success_pct":"inconclusive"}},"candidate":{"outcome":"inconclusive","metrics":{"latency_ms":"inconclusive","success_pct":"inconclusive"}}}},
+    {"name":"masked latency change", "samples":{"latency_ms":[100,185,120],"success_pct":[90,100,100]}, "expected":{"baseline":{"outcome":"fail","metrics":{"latency_ms":"pass","success_pct":"fail"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"fail"}}}},
+    {"name":"masked success rate change", "samples":{"latency_ms":[250,260,120],"success_pct":[98,100,100]}, "expected":{"baseline":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"pass"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"fail"}}}},
+    {"name":"failure outweighs lack of samples", "samples":{"latency_ms":[250,260],"success_pct":[]}, "expected":{"baseline":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"inconclusive"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"inconclusive"}}}},
+    {"name":"candidate failure despite other metric missing", "samples":{"latency_ms":[190],"success_pct":[]}, "expected":{"baseline":{"outcome":"inconclusive","metrics":{"latency_ms":"inconclusive","success_pct":"inconclusive"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"inconclusive"}}}},
+    {"name":"both baseline checks fail", "samples":{"latency_ms":[250,260,270],"success_pct":[90,90,90]}, "expected":{"baseline":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"fail"}},"candidate":{"outcome":"fail","metrics":{"latency_ms":"fail","success_pct":"fail"}}}}
+  ]
+}

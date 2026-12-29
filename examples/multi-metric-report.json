@@ -1,0 +1,960 @@
+{
+  "input_sha256": "22a977e4edf1bad03ea400c11dc1180c2548acdc7b9e92ac60335876d72eac7a",
+  "scenarios": [
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "pass"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "pass"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "pass"
+          },
+          "outcome": "pass"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "pass"
+          },
+          "outcome": "pass"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "healthy",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "pass"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "pass"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "pass"
+          },
+          "outcome": "pass"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "pass"
+          },
+          "outcome": "pass"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "exact boundaries",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "pass"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "pass",
+              "fail",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "pass"
+          },
+          "outcome": "pass"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "pass"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {
+        "latency_ms": "pass_to_fail"
+      },
+      "mismatches": [],
+      "name": "latency regression",
+      "transition": "pass_to_fail"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "pass"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "pass"
+          },
+          "outcome": "pass"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "fail"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {
+        "success_pct": "pass_to_fail"
+      },
+      "mismatches": [],
+      "name": "success rate regression",
+      "transition": "pass_to_fail"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "inconclusive"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "inconclusive"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "missing metric",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 1,
+            "observed": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": [
+              "pass",
+              "missing",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 1,
+            "observed": 3,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": [
+              "pass",
+              "missing",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "inconclusive",
+            "success_pct": "pass"
+          },
+          "outcome": "inconclusive"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "inconclusive",
+            "success_pct": "pass"
+          },
+          "outcome": "inconclusive"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "explicit missing sample",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "inconclusive",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "inconclusive"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "inconclusive",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "inconclusive"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "both missing",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "pass",
+              "fail",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "pass",
+            "success_pct": "fail"
+          },
+          "outcome": "fail"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "fail"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": true,
+      "metric_transitions": {
+        "latency_ms": "pass_to_fail"
+      },
+      "mismatches": [],
+      "name": "masked latency change",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 2,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "pass",
+            "reason": "minimum observations met within failure budget",
+            "sample_results": [
+              "pass",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 2,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail",
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "pass",
+              "pass"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "pass"
+          },
+          "outcome": "fail"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "fail"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": true,
+      "metric_transitions": {
+        "success_pct": "pass_to_fail"
+      },
+      "mismatches": [],
+      "name": "masked success rate change",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 2,
+            "missing": 0,
+            "observed": 2,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "fail"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 2,
+            "missing": 0,
+            "observed": 2,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "fail"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "failure outweighs lack of samples",
+      "transition": "unchanged"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 1,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": [
+              "pass"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "inconclusive"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 1,
+            "missing": 0,
+            "observed": 1,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail"
+            ]
+          },
+          "success_pct": {
+            "failures": 0,
+            "missing": 0,
+            "observed": 0,
+            "outcome": "inconclusive",
+            "reason": "insufficient or missing observations",
+            "sample_results": []
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "inconclusive",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "inconclusive"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "inconclusive"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {
+        "latency_ms": "inconclusive_to_fail"
+      },
+      "mismatches": [],
+      "name": "candidate failure despite other metric missing",
+      "transition": "inconclusive_to_fail"
+    },
+    {
+      "baseline": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 3,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          },
+          "success_pct": {
+            "failures": 3,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "candidate": {
+        "metrics": {
+          "latency_ms": {
+            "failures": 3,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          },
+          "success_pct": {
+            "failures": 3,
+            "missing": 0,
+            "observed": 3,
+            "outcome": "fail",
+            "reason": "failure budget exceeded",
+            "sample_results": [
+              "fail",
+              "fail",
+              "fail"
+            ]
+          }
+        },
+        "outcome": "fail"
+      },
+      "expected": {
+        "baseline": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "fail"
+          },
+          "outcome": "fail"
+        },
+        "candidate": {
+          "metrics": {
+            "latency_ms": "fail",
+            "success_pct": "fail"
+          },
+          "outcome": "fail"
+        }
+      },
+      "masked_change": false,
+      "metric_transitions": {},
+      "mismatches": [],
+      "name": "both baseline checks fail",
+      "transition": "unchanged"
+    }
+  ],
+  "summary": {
+    "changed": 3,
+    "masked_changes": 2,
+    "mismatches": 0,
+    "total": 12
+  },
+  "unobserved_metric_outcomes": {
+    "baseline": {
+      "latency_ms": [],
+      "success_pct": []
+    },
+    "candidate": {
+      "latency_ms": [],
+      "success_pct": []
+    }
+  },
+  "version": 2
+}

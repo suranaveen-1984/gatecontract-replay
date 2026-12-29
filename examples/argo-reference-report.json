@@ -1,0 +1,1232 @@
+{
+  "cases": [
+    {
+      "expected": "Pending",
+      "match": true,
+      "name": "no measurements",
+      "phase": "Pending",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L537-L548",
+      "trace": []
+    },
+    {
+      "expected": "Running",
+      "match": true,
+      "name": "failure at limit",
+      "phase": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L572-L595",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 2,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Failed",
+      "match": true,
+      "name": "failure above limit",
+      "phase": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L572-L595",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 2,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Failed",
+          "phase": "Failed",
+          "totals": {
+            "Error": 0,
+            "Failed": 3,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Failed",
+      "match": true,
+      "name": "nonconsecutive failures accumulate",
+      "phase": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 2,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 4,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 2,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 5,
+          "evaluated": true,
+          "index": 5,
+          "measurement": "Failed",
+          "phase": "Failed",
+          "totals": {
+            "Error": 0,
+            "Failed": 3,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Successful",
+      "match": true,
+      "name": "consecutive success reached",
+      "phase": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L597-L661",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 2,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 3,
+          "count": 4,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Successful",
+          "phase": "Successful",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 3
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Running",
+      "match": true,
+      "name": "consecutive success resets",
+      "phase": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 2,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 4,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 3
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 2,
+          "count": 5,
+          "evaluated": true,
+          "index": 5,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 4
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Failed",
+      "match": true,
+      "name": "success-only count exhaustion",
+      "phase": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L635-L648",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Failed",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Inconclusive",
+      "match": true,
+      "name": "both limits count exhaustion",
+      "phase": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L722-L731",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Inconclusive",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Successful",
+      "match": true,
+      "name": "both limits clean success",
+      "phase": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L742-L749",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 2,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Successful",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Failed",
+      "match": true,
+      "name": "both limits failure first",
+      "phase": "Failed",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L693-L715",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 2,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 4,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 2,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 5,
+          "evaluated": true,
+          "index": 5,
+          "measurement": "Failed",
+          "phase": "Failed",
+          "totals": {
+            "Error": 0,
+            "Failed": 3,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        },
+        {
+          "evaluated": false,
+          "index": 6,
+          "measurement": "Successful",
+          "phase": "Failed"
+        },
+        {
+          "evaluated": false,
+          "index": 7,
+          "measurement": "Successful",
+          "phase": "Failed"
+        }
+      ]
+    },
+    {
+      "expected": "Inconclusive",
+      "match": true,
+      "name": "default inconclusive terminal",
+      "phase": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L799-L822",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Inconclusive",
+          "phase": "Inconclusive",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 0
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Running",
+      "match": true,
+      "name": "inconclusive at tolerance",
+      "phase": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L799-L822",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Inconclusive",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Inconclusive",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 2,
+            "Successful": 0
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Inconclusive",
+      "match": true,
+      "name": "inconclusive cumulative",
+      "phase": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L799-L822",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Inconclusive",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Inconclusive",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 2,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 4,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 2,
+            "Successful": 2
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 5,
+          "evaluated": true,
+          "index": 5,
+          "measurement": "Inconclusive",
+          "phase": "Inconclusive",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 3,
+            "Successful": 2
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Running",
+      "match": true,
+      "name": "four errors tolerated",
+      "phase": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L824-L843",
+      "trace": [
+        {
+          "consecutive_error": 1,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 1,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 2,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 2,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 3,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 3,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 4,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 4,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Error",
+      "match": true,
+      "name": "five errors terminal",
+      "phase": "Error",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L824-L843",
+      "trace": [
+        {
+          "consecutive_error": 1,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 1,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 2,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 2,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 3,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 3,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 4,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 4,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 5,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 5,
+          "measurement": "Error",
+          "phase": "Error",
+          "totals": {
+            "Error": 5,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Running",
+      "match": true,
+      "name": "nonerror resets error streak",
+      "phase": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405",
+      "trace": [
+        {
+          "consecutive_error": 1,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 1,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 2,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 2,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 3,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 3,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 4,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 4,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 4,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 1,
+          "evaluated": true,
+          "index": 5,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 4,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 1,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 6,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 5,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 2,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 7,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 6,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 3,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 8,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 7,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 4,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 9,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 8,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Running",
+      "match": true,
+      "name": "errors do not consume finite count",
+      "phase": "Running",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L387-L405",
+      "trace": [
+        {
+          "consecutive_error": 1,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 1,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 2,
+          "consecutive_success": 0,
+          "count": 0,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Error",
+          "phase": "Running",
+          "totals": {
+            "Error": 2,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 1,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 2,
+            "Failed": 0,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Successful",
+      "match": true,
+      "name": "finite count within failure budget",
+      "phase": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis_test.go#L845-L865",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Failed",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 1
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 2,
+          "count": 3,
+          "evaluated": true,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Successful",
+          "totals": {
+            "Error": 0,
+            "Failed": 1,
+            "Inconclusive": 0,
+            "Successful": 2
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Successful",
+      "match": true,
+      "name": "finite count permits tolerated inconclusive",
+      "phase": "Successful",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L612-L649",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Inconclusive",
+          "phase": "Running",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 0
+          }
+        },
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 1,
+          "count": 2,
+          "evaluated": true,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Successful",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 1
+          }
+        }
+      ]
+    },
+    {
+      "expected": "Inconclusive",
+      "match": true,
+      "name": "terminal phase locked",
+      "phase": "Inconclusive",
+      "source": "https://github.com/argoproj/argo-rollouts/blob/v1.8.3/analysis/analysis.go#L579-L582",
+      "trace": [
+        {
+          "consecutive_error": 0,
+          "consecutive_success": 0,
+          "count": 1,
+          "evaluated": true,
+          "index": 1,
+          "measurement": "Inconclusive",
+          "phase": "Inconclusive",
+          "totals": {
+            "Error": 0,
+            "Failed": 0,
+            "Inconclusive": 1,
+            "Successful": 0
+          }
+        },
+        {
+          "evaluated": false,
+          "index": 2,
+          "measurement": "Successful",
+          "phase": "Inconclusive"
+        },
+        {
+          "evaluated": false,
+          "index": 3,
+          "measurement": "Successful",
+          "phase": "Inconclusive"
+        }
+      ]
+    }
+  ],
+  "ref": "v1.8.3",
+  "summary": {
+    "mismatches": 0,
+    "total": 20
+  }
+}

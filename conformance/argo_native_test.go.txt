@@ -1,0 +1,148 @@
+package analysis
+
+// Add only to a disposable checkout of the pinned upstream tag.
+// Exercises the actual unexported metric-status function, using already classed
+// measurement phases. Does not exercise provider evaluation or a Kubernetes cluster.
+import (
+	"encoding/json"
+	"os"
+	"testing"
+
+	"github.com/argoproj/argo-rollouts/pkg/apis/rollouts/v1alpha1"
+	"k8s.io/apimachinery/pkg/util/intstr"
+)
+
+type gateReferencePolicy struct {
+	Failure      int  `json:"failure_limit"`
+	Inconclusive int  `json:"inconclusive_limit"`
+	Error        int  `json:"consecutive_error_limit"`
+	Success      int  `json:"consecutive_success_limit"`
+	Count        *int `json:"count"`
+}
+type gateReferenceCase struct {
+	Name         string              `json:"name"`
+	Policy       gateReferencePolicy `json:"policy"`
+	Measurements []string            `json:"measurements"`
+	Expected     string              `json:"expected"`
+}
+type gateExpectedSlot struct {
+	Index     int    `json:"index"`
+	Phase     string `json:"phase"`
+	Evaluated bool   `json:"evaluated"`
+}
+type gateExpectedCase struct {
+	Name  string             `json:"name"`
+	Trace []gateExpectedSlot `json:"trace"`
+}
+
+func gateInt(n int) *intstr.IntOrString {
+	v := intstr.FromInt(n)
+	return &v
+}
+func TestGateContractReferenceCorpus(t *testing.T) {
+	path := os.Getenv("GATECONTRACT_REFERENCE_SUITE")
+	if path == "" {
+		t.Fatal("GATECONTRACT_REFERENCE_SUITE required")
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var suite struct {
+		Ref   string              `json:"ref"`
+		Cases []gateReferenceCase `json:"cases"`
+	}
+	if err := json.Unmarshal(data, &suite); err != nil {
+		t.Fatal(err)
+	}
+	if suite.Ref != "v1.8.3" || len(suite.Cases) == 0 {
+		t.Fatal("invalid reference suite")
+	}
+	// Optional differential check of every native prefix against the Python trace.
+	expected := map[string][]gateExpectedSlot{}
+	tracePath := os.Getenv("GATECONTRACT_REFERENCE_REPORT")
+	if tracePath != "" {
+		data, err := os.ReadFile(tracePath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var report struct {
+			Ref   string             `json:"ref"`
+			Cases []gateExpectedCase `json:"cases"`
+		}
+		if err := json.Unmarshal(data, &report); err != nil {
+			t.Fatal(err)
+		}
+		if report.Ref != suite.Ref {
+			t.Fatal("reference report tag mismatch")
+		}
+		for _, c := range report.Cases {
+			if _, ok := expected[c.Name]; ok {
+				t.Fatal("duplicate trace name", c.Name)
+			}
+			expected[c.Name] = c.Trace
+		}
+		if len(expected) != len(suite.Cases) {
+			t.Fatal("trace case count mismatch")
+		}
+	}
+	for _, c := range suite.Cases {
+		t.Run(c.Name, func(t *testing.T) {
+			p := c.Policy
+			m := v1alpha1.Metric{Name: "gate-reference", Interval: "60s", FailureLimit: gateInt(p.Failure),
+				InconclusiveLimit: gateInt(p.Inconclusive), ConsecutiveErrorLimit: gateInt(p.Error),
+				ConsecutiveSuccessLimit: gateInt(p.Success)}
+			if p.Count != nil {
+				m.Count = gateInt(*p.Count)
+			}
+			result := v1alpha1.MetricResult{Name: m.Name}
+			result.Phase = assessMetricStatus(m, result, false)
+			trace, exists := expected[c.Name]
+			if tracePath != "" && (!exists || len(trace) != len(c.Measurements)) {
+				t.Fatal("missing or wrong-length trace")
+			}
+			for i, phase := range c.Measurements {
+				if result.Phase.Completed() {
+					if tracePath != "" && (trace[i].Index != i+1 || trace[i].Evaluated || trace[i].Phase != string(result.Phase)) {
+						t.Fatalf("terminal slot %d differs from Python trace", i+1)
+					}
+					continue
+				}
+				v := v1alpha1.AnalysisPhase(phase)
+				result.Measurements = append(result.Measurements, v1alpha1.Measurement{Phase: v})
+				if phase == "Error" {
+					result.Error++
+					result.ConsecutiveError++
+				} else {
+					result.Count++
+					result.ConsecutiveError = 0
+					switch phase {
+					case "Successful":
+						result.Successful++
+					case "Failed":
+						result.Failed++
+					case "Inconclusive":
+						result.Inconclusive++
+					default:
+						t.Fatal("invalid measurement phase", phase)
+					}
+				}
+				if phase == "Successful" {
+					result.ConsecutiveSuccess++
+				} else {
+					result.ConsecutiveSuccess = 0
+				}
+				result.Phase = assessMetricStatus(m, result, false)
+				if tracePath != "" && (trace[i].Index != i+1 || !trace[i].Evaluated || trace[i].Phase != string(result.Phase)) {
+					t.Fatalf("native slot %d phase=%s differs from Python trace=%s", i+1, result.Phase, trace[i].Phase)
+				}
+			}
+			if tracePath != "" {
+				t.Logf("native/reference trajectory matched %d slots", len(trace))
+			}
+			if string(result.Phase) != c.Expected {
+				t.Fatalf("upstream phase=%s expected=%s", result.Phase, c.Expected)
+			}
+		})
+	}
+}

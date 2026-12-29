@@ -1,0 +1,187 @@
+{
+  "scenarios": [
+    {
+      "baseline": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 3,
+        "outcome": "pass",
+        "reason": "minimum observations met within failure budget",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass"
+        ]
+      },
+      "candidate": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 3,
+        "outcome": "pass",
+        "reason": "minimum observations met within failure budget",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass"
+        ]
+      },
+      "changed": false,
+      "expected": "pass",
+      "matches_expected": true,
+      "name": "healthy"
+    },
+    {
+      "baseline": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 3,
+        "outcome": "pass",
+        "reason": "minimum observations met within failure budget",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass"
+        ]
+      },
+      "candidate": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 3,
+        "outcome": "pass",
+        "reason": "minimum observations met within failure budget",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass"
+        ]
+      },
+      "changed": false,
+      "expected": "pass",
+      "matches_expected": true,
+      "name": "boundary"
+    },
+    {
+      "baseline": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 3,
+        "outcome": "pass",
+        "reason": "minimum observations met within failure budget",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass"
+        ]
+      },
+      "candidate": {
+        "failures": 1,
+        "missing": 0,
+        "observed": 3,
+        "outcome": "fail",
+        "reason": "failure budget exceeded",
+        "sample_results": [
+          "pass",
+          "fail",
+          "pass"
+        ]
+      },
+      "changed": true,
+      "expected": "fail",
+      "matches_expected": true,
+      "name": "regression"
+    },
+    {
+      "baseline": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 2,
+        "outcome": "inconclusive",
+        "reason": "insufficient or missing observations",
+        "sample_results": [
+          "pass",
+          "pass"
+        ]
+      },
+      "candidate": {
+        "failures": 0,
+        "missing": 0,
+        "observed": 2,
+        "outcome": "inconclusive",
+        "reason": "insufficient or missing observations",
+        "sample_results": [
+          "pass",
+          "pass"
+        ]
+      },
+      "changed": false,
+      "expected": "inconclusive",
+      "matches_expected": true,
+      "name": "insufficient"
+    },
+    {
+      "baseline": {
+        "failures": 0,
+        "missing": 1,
+        "observed": 3,
+        "outcome": "inconclusive",
+        "reason": "insufficient or missing observations",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass",
+          "missing"
+        ]
+      },
+      "candidate": {
+        "failures": 0,
+        "missing": 1,
+        "observed": 3,
+        "outcome": "inconclusive",
+        "reason": "insufficient or missing observations",
+        "sample_results": [
+          "pass",
+          "pass",
+          "pass",
+          "missing"
+        ]
+      },
+      "changed": false,
+      "expected": "inconclusive",
+      "matches_expected": true,
+      "name": "missing"
+    },
+    {
+      "baseline": {
+        "failures": 0,
+        "missing": 1,
+        "observed": 1,
+        "outcome": "inconclusive",
+        "reason": "insufficient or missing observations",
+        "sample_results": [
+          "pass",
+          "missing"
+        ]
+      },
+      "candidate": {
+        "failures": 1,
+        "missing": 1,
+        "observed": 1,
+        "outcome": "fail",
+        "reason": "failure budget exceeded",
+        "sample_results": [
+          "fail",
+          "missing"
+        ]
+      },
+      "changed": true,
+      "expected": "fail",
+      "matches_expected": true,
+      "name": "observed failure plus missing"
+    }
+  ],
+  "summary": {
+    "changed": 2,
+    "mismatches": 0,
+    "total": 6
+  }
+}
