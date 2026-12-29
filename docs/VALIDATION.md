@@ -92,6 +92,14 @@ For native metric characterization, extract the v1.8.3 upstream archive in scrat
 ## Limitations and future validation
 
 - Only selected native behavior and fixed upstream versions are tested. Argo dry-run, arbitrary provider expressions and live telemetry adapters are not supported by the reference.
-- The workflow pins the action commit hashes observed in the successful run. Those action versions emitted Node.js 20 deprecation warnings (the runner used Node.js 24). Upgrades need separate validation. The synthetic workload image is version-tagged rather than digest-pinned.
+- The initial run used older action versions that emitted Node.js 20 deprecation warnings. The release candidate below changes those pinned versions and replaces mutable workload image tags.
 - The Prometheus fixture is prepared but not executed. Adjacent-tool comparisons are documentation-based; no executed comparative validation or exclusive novelty claim.
 - No independent evaluation, production reliability improvement, or adoption has been established. Treat this as a reproducible development checkpoint.
+
+## Release-candidate dependency hardening
+
+The new CI action commits were resolved from their official release tags and their exact action descriptors verified to use Node.js 24. Checkout retains credential persistence disabled and the workflow retains read-only repository permissions. The kind and kubectl binary checks use fixed versioned checksums.
+
+The synthetic Python workload and the Argo controller use immutable multi-platform manifest digests; the original upstream Argo manifest is checked byte-for-byte before replacing precisely one controller image field. The original and patched manifest hashes and verified registry sources are recorded in [dependency pins](validation/dependency-pins-2026-12-29.json). Raw registry manifest bytes were hashed and matched published digests, including the Linux/amd64 child manifests. kind's node image was already digest-pinned.
+
+The smoke suite records the requested digest references and actual ready container image IDs for the controller, synthetic provider and three workload rollouts. The runtime image ID may identify a platform-specific image or config rather than the multi-platform index. This is a reproducibility measure, not a vulnerability assessment or proof that these historical versions are suitable for production. Final hosted validation of the new commit is required.

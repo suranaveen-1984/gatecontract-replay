@@ -6,6 +6,7 @@
 - [x] Quick-start, architecture, contribution and security documentation
 - [x] Original hosted validation: replay, API/controller, kind smoke
 - [x] Archive benchmark data and measured scope
+- [x] Upgrade action runtimes to Node.js 24; pin action and test image digests
 - [ ] Validate the final release-candidate commit and inspect any CI warnings
 - [ ] Review public-facing files for accidental internal information and licensing/attribution obligations
 - [ ] Confirm project name and external reviewer outreach

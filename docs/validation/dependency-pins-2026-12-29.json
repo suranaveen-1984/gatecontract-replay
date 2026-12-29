@@ -1,0 +1,70 @@
+{
+  "verified_date": "2026-12-29",
+  "scope": "historical conformance versions, not production-version recommendations",
+  "actions": [
+    {
+      "repository": "actions/checkout",
+      "release": "v5.1.0",
+      "commit": "fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+      "runtime": "node24",
+      "source": "https://github.com/actions/checkout/blob/fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09/action.yml"
+    },
+    {
+      "repository": "actions/setup-go",
+      "release": "v7.1.0",
+      "commit": "d8cbb8045d7f43706b9177cceb36c1f91a6644d5",
+      "runtime": "node24",
+      "source": "https://github.com/actions/setup-go/blob/d8cbb8045d7f43706b9177cceb36c1f91a6644d5/action.yml"
+    },
+    {
+      "repository": "actions/setup-python",
+      "release": "v7.1.0",
+      "commit": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "runtime": "node24",
+      "source": "https://github.com/actions/setup-python/blob/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/action.yml"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "release": "v7.0.2",
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "runtime": "node24",
+      "source": "https://github.com/actions/upload-artifact/blob/cf430e030ddbb5b0abf93d22962f4752f3646cd9/action.yml"
+    }
+  ],
+  "images": [
+    {
+      "tag": "docker.io/library/python:3.12.8-alpine",
+      "index_digest": "sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84",
+      "linux_amd64_manifest_digest": "sha256:7e3e920185fe2394c1f10fe5a76321ab8788fe2c3bcc0103ec80e0a6befd8804",
+      "tag_metadata_source": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.8-alpine",
+      "verification": "registry raw manifest SHA-256 matched Docker-Content-Digest and published tag metadata"
+    },
+    {
+      "tag": "quay.io/argoproj/argo-rollouts:v1.8.3",
+      "index_digest": "sha256:2b7be18bd6a3ce627ce0ed63d49e9166720c0b3409404266bbadabd15474d28a",
+      "linux_amd64_manifest_digest": "sha256:7e35af392d77eeb16488570d87a8af9e19879ae6328736172499815cc2a56c8c",
+      "tag_metadata_source": "https://quay.io/api/v1/repository/argoproj/argo-rollouts/tag/?onlyActiveTags=true&specificTag=v1.8.3",
+      "verification": "registry raw manifest SHA-256 matched Docker-Content-Digest and published tag metadata"
+    }
+  ],
+  "binaries": {
+    "kubectl": {
+      "version": "v1.29.4",
+      "platform": "linux/amd64",
+      "sha256": "10e343861c3cb0010161e703307ba907add2aeeeaffc6444779ad915f9889c88",
+      "source": "https://dl.k8s.io/release/v1.29.4/bin/linux/amd64/kubectl.sha256"
+    },
+    "kind": {
+      "version": "v0.23.0",
+      "platform": "linux/amd64",
+      "sha256": "1d86e3069ffbe3da9f1a918618aecbc778e00c75f838882d0dfa2d363bc4a68c",
+      "source": "https://github.com/kubernetes-sigs/kind/releases/tag/v0.23.0"
+    }
+  },
+  "argo_manifest": {
+    "source": "https://github.com/argoproj/argo-rollouts/releases/download/v1.8.3/install.yaml",
+    "original_sha256": "6f4f581dab41450ca623a03d246156fa7fa79901f7f01693c5df66f7557fc145",
+    "patched_sha256": "cca16274f07915733cac044cc26ea3ec36d9d1fd5bcae1251f46d34c87d8ec8f",
+    "change": "Exactly one Deployment controller image field; no other parsed YAML object changed"
+  }
+}

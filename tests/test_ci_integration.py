@@ -1,7 +1,9 @@
 import copy
+import hashlib
 import importlib.util
 from pathlib import Path
 import unittest
+import re
 from ci_check import verify_report, REPORTS
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -36,3 +38,42 @@ class CIIntegrationTests(unittest.TestCase):
         owned={'metadata':{'ownerReferences':[{'kind':'Rollout','name':'gate-good','controller':True}]}}
         unrelated=copy.deepcopy(owned);unrelated['metadata']['ownerReferences'][0]['name']='other'
         self.assertEqual(smoke.owned_runs([unrelated,owned],'gate-good'),[owned])
+
+    def test_all_fixture_images_are_digest_pinned(self):
+        for item in smoke.fixtures()['items']:
+            if item['kind'] in ('Rollout','Deployment'):
+                for c in item['spec']['template']['spec']['containers']:
+                    self.assertEqual(c['image'],smoke.IMAGE)
+                    self.assertRegex(c['image'],r'@sha256:[0-9a-f]{64}$')
+        self.assertRegex(smoke.NODE,r'@sha256:[0-9a-f]{64}$')
+        self.assertRegex(smoke.ARGO_IMAGE,r'@sha256:[0-9a-f]{64}$')
+
+    def test_pin_manifest_validates_bytes_and_exactly_one_image(self):
+        raw=b'containers:\n  - image: '+smoke.ARGO_TAG.encode()+b'\n'
+        digest=hashlib.sha256(raw).hexdigest()
+        self.assertIn(smoke.ARGO_IMAGE.encode(),smoke.pin_controller_manifest(raw,digest))
+        with self.assertRaisesRegex(RuntimeError,'hash mismatch'):
+            smoke.pin_controller_manifest(raw,b'wrong')
+        for bad in (b'other: value\n',raw+raw):
+            with self.assertRaisesRegex(RuntimeError,'exactly one'):
+                smoke.pin_controller_manifest(bad,hashlib.sha256(bad).hexdigest())
+
+    def test_runtime_receipt_requires_pinned_spec_and_ready_image_id(self):
+        pod={'metadata':{'name':'synthetic-pod'},'spec':{'containers':[{'name':'web','image':smoke.IMAGE}]},
+             'status':{'containerStatuses':[{'name':'web','ready':True,'imageID':'sha256:synthetic'}]}}
+        self.assertEqual(smoke.ready_image_receipts([pod],'web',smoke.IMAGE)[0]['image_id'],'sha256:synthetic')
+        bad=copy.deepcopy(pod);bad['spec']['containers'][0]['image']='python:latest'
+        with self.assertRaisesRegex(RuntimeError,'unexpected image'):
+            smoke.ready_image_receipts([bad],'web',smoke.IMAGE)
+        bad=copy.deepcopy(pod);bad['status']['containerStatuses'][0]['ready']=False
+        with self.assertRaisesRegex(RuntimeError,'no ready image'):
+            smoke.ready_image_receipts([bad],'web',smoke.IMAGE)
+
+    def test_workflow_uses_full_action_shas_and_fixed_binary_checksum(self):
+        workflow=(ROOT/'.github/workflows/replay-ci.yml').read_text()
+        refs=re.findall(r'^[ \t]*- uses: (\S+)',workflow,re.MULTILINE)
+        self.assertEqual(len(refs),9)
+        for ref in refs:
+            self.assertRegex(ref,r'@([0-9a-f]{40})$')
+        self.assertIn('10e343861c3cb0010161e703307ba907add2aeeeaffc6444779ad915f9889c88',workflow)
+        self.assertNotIn('kubectl.sha256 -o',workflow)
