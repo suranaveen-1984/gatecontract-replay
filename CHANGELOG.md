@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-29
 
-Initial source-based release candidate.
+Initial source-based experimental release.
 
 - Numeric and multi-metric policy comparison.
 - Synthetic telemetry-quality, baseline-relative regression and recovery lifecycle experiments.
@@ -11,5 +11,3 @@ Initial source-based release candidate.
 - Deterministic JSON regression fixtures, CI validation and synthetic benchmark.
 - Apache-2.0 license, documentation and contribution process.
 - Node.js 24 action revisions, verified workload/controller image digests and runtime image receipts.
-
-No public release or version tag has been created.

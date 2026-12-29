@@ -1,0 +1,110 @@
+{
+  "repository": "suranaveen-1984/gatecontract-replay",
+  "run_id": 52618182807,
+  "head_sha": "61ddaf8ed718a4c21d7c4045b3f2272b671be0d2",
+  "jobs": [
+    {
+      "id": 162825596158,
+      "name": "replay",
+      "status": "completed",
+      "conclusion": "success",
+      "warning_count": 0
+    },
+    {
+      "id": 162825596673,
+      "name": "api-integration",
+      "status": "completed",
+      "conclusion": "success",
+      "warning_count": 0
+    },
+    {
+      "id": 162825596785,
+      "name": "kind-smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "warning_count": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18186615674,
+      "name": "api-integration-evidence",
+      "digest": "sha256:ad2d72a26b5be0fd2166f7b25f5e6b2f4f1178e52fd090398c60002ff3606b9a",
+      "expires_at": "2027-03-29T21:31:44Z"
+    },
+    {
+      "id": 18184454157,
+      "name": "kind-smoke-evidence",
+      "digest": "sha256:8d5c41f2bb06872caacde78b72fe34751e32b883913968fa1830d4c0a44d57ee",
+      "expires_at": "2027-03-29T21:31:44Z"
+    },
+    {
+      "id": 18184309385,
+      "name": "benchmark-ci",
+      "digest": "sha256:8d09778c35d5a37b9dacec18f1c95b68ed4bb5eb6b0b33badeec204955f3b1fa",
+      "expires_at": "2027-03-29T21:31:44Z"
+    }
+  ],
+  "image_receipts": {
+    "controller": {
+      "ready_container_receipts": 1,
+      "requested_image": "quay.io/argoproj/argo-rollouts:v1.8.3@sha256:2b7be18bd6a3ce627ce0ed63d49e9166720c0b3409404266bbadabd15474d28a",
+      "observed_image_ids": [
+        "quay.io/argoproj/argo-rollouts@sha256:2b7be18bd6a3ce627ce0ed63d49e9166720c0b3409404266bbadabd15474d28a"
+      ]
+    },
+    "provider": {
+      "ready_container_receipts": 1,
+      "requested_image": "docker.io/library/python:3.12.8-alpine@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84",
+      "observed_image_ids": [
+        "docker.io/library/python@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84"
+      ]
+    },
+    "gate-good": {
+      "ready_container_receipts": 4,
+      "requested_image": "docker.io/library/python:3.12.8-alpine@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84",
+      "observed_image_ids": [
+        "docker.io/library/python@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84"
+      ]
+    },
+    "gate-bad": {
+      "ready_container_receipts": 3,
+      "requested_image": "docker.io/library/python:3.12.8-alpine@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84",
+      "observed_image_ids": [
+        "docker.io/library/python@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84"
+      ]
+    },
+    "gate-unknown": {
+      "ready_container_receipts": 3,
+      "requested_image": "docker.io/library/python:3.12.8-alpine@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84",
+      "observed_image_ids": [
+        "docker.io/library/python@sha256:ba13ef990f6e5d13014e9e8d04c02a8fdb0fe53d6dccf6e19147f316e6cc3a84"
+      ]
+    }
+  },
+  "kind_cases": [
+    {
+      "case": "good",
+      "analysis_phase": "Successful",
+      "rollout_phase": "Healthy"
+    },
+    {
+      "case": "bad",
+      "analysis_phase": "Failed",
+      "rollout_phase": "Degraded"
+    },
+    {
+      "case": "unknown",
+      "analysis_phase": "Inconclusive",
+      "rollout_phase": "Paused"
+    }
+  ],
+  "argo_manifest_sha256": "6f4f581dab41450ca623a03d246156fa7fa79901f7f01693c5df66f7557fc145",
+  "pinned_manifest_sha256": "cca16274f07915733cac044cc26ea3ec36d9d1fd5bcae1251f46d34c87d8ec8f",
+  "node": "kindest/node:v1.29.4@sha256:3abb816a5b1061fb15c6e9e60856ec40d56b7b52bcea5f5f1350bc6e2320b6f8",
+  "scope": "Synthetic isolated tests; not production reliability, software security certification, or external adoption.",
+  "python_tests_passed": 67,
+  "report_matches": 8,
+  "report_mismatches": 0,
+  "api_controller_cases_passed": 6
+}

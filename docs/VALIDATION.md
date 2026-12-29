@@ -102,4 +102,16 @@ The new CI action commits were resolved from their official release tags and the
 
 The synthetic Python workload and the Argo controller use immutable multi-platform manifest digests; the original upstream Argo manifest is checked byte-for-byte before replacing precisely one controller image field. The original and patched manifest hashes and verified registry sources are recorded in [dependency pins](validation/dependency-pins-2026-12-29.json). Raw registry manifest bytes were hashed and matched published digests, including the Linux/amd64 child manifests. kind's node image was already digest-pinned.
 
-The smoke suite records the requested digest references and actual ready container image IDs for the controller, synthetic provider and three workload rollouts. The runtime image ID may identify a platform-specific image or config rather than the multi-platform index. This is a reproducibility measure, not a vulnerability assessment or proof that these historical versions are suitable for production. Final hosted validation of the new commit is required.
+The smoke suite records the requested digest references and actual ready container image IDs for the controller, synthetic provider and three workload rollouts. The runtime image ID may identify a platform-specific image or config rather than the multi-platform index. This is a reproducibility measure, not a vulnerability assessment or proof that these historical versions are suitable for production. Final hosted validation of the hardened source commit completed successfully; see the following checkpoint.
+
+## Final hardened source validation — December 29, 2026
+
+[Run #6](https://github.com/suranaveen-1984/gatecontract-replay/actions/runs/52618182807) executed code commit [61ddaf8](https://github.com/suranaveen-1984/gatecontract-replay/commit/61ddaf8ed718a4c21d7c4045b3f2272b671be0d2). All three jobs passed. No workflow warning or Node.js deprecation-warning lines were observed in the three fetched job logs. The release documentation was updated after this code checkpoint; the executable sources, fixtures and workflow were not changed.
+
+- 67 regression tests and 8 deterministic reports passed in hosted CI (zero mismatches).
+- All six real API/controller integration cases passed.
+- All three disposable kind scenarios passed: Successful/Healthy, Failed/Degraded with abort, and Inconclusive/Paused.
+- The downloaded image receipt shows the requested immutable references and observed runtime image IDs for the controller, synthetic provider and each rollout. All twelve reported ready-container receipts matched their expected index digest. This does not attest to vulnerability status.
+- All three downloaded artifact ZIP digests matched the GitHub artifact metadata. [Final receipt summary](validation/final-validation-2026-12-29.json) and [final hosted benchmark](validation/benchmark-final-2026-12-29.json) provide durable reproducible records. ZIP artifacts expire according to GitHub retention; raw receipts are archived separately.
+
+The final run measured the same 192 synthetic comparisons and observed 35 lifecycle/trajectory differences versus 10 aggregate-only differences, with zero labeled assertion mismatches. The median durations for 192 and 1,920 repeated comparisons were 0.221038 s and 1.126365 s, respectively. These figures are specific to that runner and fixed corpus; they are not independent production performance results.

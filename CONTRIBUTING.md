@@ -1,6 +1,6 @@
 # Contributing
 
-The project welcomes reproducible examples and technically grounded critique when opened for contributions. During private release preparation, do not distribute repository contents or invite external collaborators without approval.
+The project welcomes reproducible examples and technically grounded critique.
 
 ## Propose a change
 

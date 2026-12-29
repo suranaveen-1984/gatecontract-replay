@@ -1,6 +1,6 @@
 # GateContract Replay
 
-**Private release candidate — v0.1.0**
+**v0.1.0 — Experimental open-source release**
 
 GateContract Replay is an offline policy regression tool for progressive delivery. It compares two decision contracts on identical synthetic or explicitly recorded, nonconfidential observations. It reports when a policy edit changes an outcome, an endpoint-level decision, a hold or escalation, or the timing of a decision even when the final verdict is unchanged.
 
@@ -41,10 +41,10 @@ See the [walkthrough](docs/QUICKSTART.md) for an example in which both policies 
 
 ## Validation status
 
-The initial hosted validation passed 63 Python tests, eight deterministic reports, six isolated API/controller integration cases, and three actual disposable kind rollout cases. See [pinned evidence and scope](docs/VALIDATION.md). These are synthetic tests, not evidence of production reliability, real telemetry integration or independent adoption.
+The final hardened hosted validation passed 67 Python tests, eight deterministic reports, six isolated API/controller integration cases, and three actual disposable kind rollout cases. All three jobs passed and reported no Node.js deprecation warnings; the smoke run verified pinned image references. See [pinned evidence and scope](docs/VALIDATION.md). These are synthetic tests, not evidence of production reliability, real telemetry integration or independent adoption.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [third-party references](THIRD_PARTY_NOTICES.md). Fixtures must not contain proprietary data, identifiers, credentials or production logs. The repository is private during release preparation. External feedback is planned after publication approval.
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [third-party references](THIRD_PARTY_NOTICES.md). Fixtures must not contain proprietary data, identifiers, credentials or production logs. Reproducible technical feedback and contributions are welcome.
 
 Licensed under [Apache License 2.0](LICENSE).
