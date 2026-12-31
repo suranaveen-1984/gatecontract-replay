@@ -25,6 +25,10 @@ The full comparison runs 24 synthetic scenarios against eight alternative polici
 
 See the [walkthrough](docs/QUICKSTART.md) for an example in which both policies end inconclusive but escalate two slots apart.
 
+## v0.2.0 development preview
+
+[Experimental AnalysisTemplate adapter](docs/ARGO_TEMPLATE_ADAPTER.md): replay a supported single-metric manifest change against an identical recorded trace, with CI-oriented exit codes. This is a work in progress, not part of the v0.1.0 release.
+
 ## Architecture and scope
 
 [Architecture and data flow](docs/ARCHITECTURE.md) · [Validation and benchmark](docs/VALIDATION.md) · [Roadmap](docs/ROADMAP.md)
